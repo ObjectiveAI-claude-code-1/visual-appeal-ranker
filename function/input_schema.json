@@ -1,1 +1,50 @@
-null
+{
+  "type": "object",
+  "properties": {
+    "profiles": {
+      "type": "array",
+      "description": "Array of dating profiles to rank by visual appeal",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "properties": {
+          "profile_pictures": {
+            "type": "array",
+            "description": "Photos the user has chosen for their dating profile",
+            "minItems": 1,
+            "items": {
+              "type": "image"
+            }
+          },
+          "bio": {
+            "type": "string",
+            "description": "User-written bio text accompanying the profile"
+          },
+          "name": {
+            "type": "string",
+            "description": "Display name"
+          },
+          "age": {
+            "type": "integer",
+            "description": "Age in years",
+            "minimum": 18,
+            "maximum": 120
+          },
+          "occupation": {
+            "type": "string",
+            "description": "Occupation or profession"
+          },
+          "interests": {
+            "type": "array",
+            "description": "Listed interests or hobbies",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": ["profile_pictures", "bio"]
+      }
+    }
+  },
+  "required": ["profiles"]
+}

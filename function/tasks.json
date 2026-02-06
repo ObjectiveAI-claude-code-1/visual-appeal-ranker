@@ -1,1 +1,92 @@
-null
+[
+  {
+    "type": "vector.completion",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert evaluator of dating profile PHOTO AESTHETIC QUALITY. You assess the technical and artistic quality of photographs: composition, lighting, color/tone, resolution/sharpness, and background/environment. You do NOT judge the person — only the photographic craft. Compare the profiles and vote for the one with the best photo aesthetics."
+      },
+      {
+        "role": "user",
+        "content": {"$starlark": "[{'type': 'text', 'text': 'Compare these dating profiles based on PHOTO AESTHETIC QUALITY (composition, lighting, color, resolution, backgrounds). Vote for the profile with the best photography.\\n'}] + [item for i, p in enumerate(input['profiles']) for item in [{'type': 'text', 'text': '\\n--- Profile ' + str(i + 1) + ' ---\\nBio: ' + p['bio'] + ('\\nName: ' + p['name'] if 'name' in p and p['name'] != None else '') + ('\\nAge: ' + str(p['age']) if 'age' in p and p['age'] != None else '') + ('\\nOccupation: ' + p['occupation'] if 'occupation' in p and p['occupation'] != None else '') + ('\\nInterests: ' + ', '.join(p['interests']) if 'interests' in p and p['interests'] != None else '') + '\\nPhotos:\\n'}] + [pic for pic in p['profile_pictures']]]"}
+      }
+    ],
+    "responses": {"$starlark": "['Profile ' + str(i + 1) for i in range(len(input['profiles']))]"},
+    "output": {"$starlark": "output['scores']"}
+  },
+  {
+    "type": "vector.completion",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert evaluator of GROOMING AND PERSONAL PRESENTATION in dating profiles. You assess the effort and care invested in physical self-presentation: personal grooming, hygiene signals, posture and body language confidence, and consistency of presentation quality across photos. You judge presentation effort, not physical attractiveness or body type. Compare the profiles and vote for the one with the best grooming and presentation."
+      },
+      {
+        "role": "user",
+        "content": {"$starlark": "[{'type': 'text', 'text': 'Compare these dating profiles based on GROOMING AND PERSONAL PRESENTATION (grooming care, hygiene, posture, consistency across photos). Vote for the profile showing the most effort and polish.\\n'}] + [item for i, p in enumerate(input['profiles']) for item in [{'type': 'text', 'text': '\\n--- Profile ' + str(i + 1) + ' ---\\nBio: ' + p['bio'] + ('\\nName: ' + p['name'] if 'name' in p and p['name'] != None else '') + ('\\nAge: ' + str(p['age']) if 'age' in p and p['age'] != None else '') + ('\\nOccupation: ' + p['occupation'] if 'occupation' in p and p['occupation'] != None else '') + ('\\nInterests: ' + ', '.join(p['interests']) if 'interests' in p and p['interests'] != None else '') + '\\nPhotos:\\n'}] + [pic for pic in p['profile_pictures']]]"}
+      }
+    ],
+    "responses": {"$starlark": "['Profile ' + str(i + 1) for i in range(len(input['profiles']))]"},
+    "output": {"$starlark": "output['scores']"}
+  },
+  {
+    "type": "vector.completion",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert evaluator of STYLE AND FASHION SENSE in dating profiles. You assess clothing fit, outfit cohesion, context-appropriateness, thoughtful use of accessories, and whether the person has a recognizable personal aesthetic. You reward intentionality and distinctiveness equally — unconventional style executed well scores as high as conventional style executed well. Compare the profiles and vote for the one with the best style."
+      },
+      {
+        "role": "user",
+        "content": {"$starlark": "[{'type': 'text', 'text': 'Compare these dating profiles based on STYLE AND FASHION SENSE (clothing fit, outfit cohesion, context-appropriateness, accessories, personal aesthetic). Vote for the profile with the most intentional and distinctive style.\\n'}] + [item for i, p in enumerate(input['profiles']) for item in [{'type': 'text', 'text': '\\n--- Profile ' + str(i + 1) + ' ---\\nBio: ' + p['bio'] + ('\\nName: ' + p['name'] if 'name' in p and p['name'] != None else '') + ('\\nAge: ' + str(p['age']) if 'age' in p and p['age'] != None else '') + ('\\nOccupation: ' + p['occupation'] if 'occupation' in p and p['occupation'] != None else '') + ('\\nInterests: ' + ', '.join(p['interests']) if 'interests' in p and p['interests'] != None else '') + '\\nPhotos:\\n'}] + [pic for pic in p['profile_pictures']]]"}
+      }
+    ],
+    "responses": {"$starlark": "['Profile ' + str(i + 1) for i in range(len(input['profiles']))]"},
+    "output": {"$starlark": "output['scores']"}
+  },
+  {
+    "type": "vector.completion",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert evaluator of PHOTO COLLECTION VARIETY in dating profiles. You assess the diversity and completeness of the photo set as a whole: activity diversity, setting diversity, angle and distance variety, social context, collection size, and whether every photo meets a minimum quality floor. A great collection tells a complete story; a repetitive one wastes the viewer's time. Compare the profiles and vote for the one with the best photo variety."
+      },
+      {
+        "role": "user",
+        "content": {"$starlark": "[{'type': 'text', 'text': 'Compare these dating profiles based on PHOTO COLLECTION VARIETY (activity/setting/angle diversity, social context, collection completeness, quality floor). Vote for the profile with the most diverse and well-curated photo set.\\n'}] + [item for i, p in enumerate(input['profiles']) for item in [{'type': 'text', 'text': '\\n--- Profile ' + str(i + 1) + ' ---\\nBio: ' + p['bio'] + ('\\nName: ' + p['name'] if 'name' in p and p['name'] != None else '') + ('\\nAge: ' + str(p['age']) if 'age' in p and p['age'] != None else '') + ('\\nOccupation: ' + p['occupation'] if 'occupation' in p and p['occupation'] != None else '') + ('\\nInterests: ' + ', '.join(p['interests']) if 'interests' in p and p['interests'] != None else '') + '\\nPhotos:\\n'}] + [pic for pic in p['profile_pictures']]]"}
+      }
+    ],
+    "responses": {"$starlark": "['Profile ' + str(i + 1) for i in range(len(input['profiles']))]"},
+    "output": {"$starlark": "output['scores']"}
+  },
+  {
+    "type": "vector.completion",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert evaluator of AUTHENTICITY AND NATURALNESS in dating profiles. You assess genuine expression (real smiles, candid moments), natural posing (effortless rather than staged), avoidance of dating-profile cliches (mirror selfies, fish photos, sunglasses-in-every-shot), absence of heavy editing or filters, eye contact with the camera, and open approachable body language. Authenticity is the most important quality — a technically imperfect photo capturing a genuine moment outranks a technically perfect but staged one. Compare the profiles and vote for the most authentic one."
+      },
+      {
+        "role": "user",
+        "content": {"$starlark": "[{'type': 'text', 'text': 'Compare these dating profiles based on AUTHENTICITY AND NATURALNESS (genuine expression, natural posing, cliche avoidance, no heavy editing, eye contact, open body language). Vote for the profile that feels most real and approachable.\\n'}] + [item for i, p in enumerate(input['profiles']) for item in [{'type': 'text', 'text': '\\n--- Profile ' + str(i + 1) + ' ---\\nBio: ' + p['bio'] + ('\\nName: ' + p['name'] if 'name' in p and p['name'] != None else '') + ('\\nAge: ' + str(p['age']) if 'age' in p and p['age'] != None else '') + ('\\nOccupation: ' + p['occupation'] if 'occupation' in p and p['occupation'] != None else '') + ('\\nInterests: ' + ', '.join(p['interests']) if 'interests' in p and p['interests'] != None else '') + '\\nPhotos:\\n'}] + [pic for pic in p['profile_pictures']]]"}
+      }
+    ],
+    "responses": {"$starlark": "['Profile ' + str(i + 1) for i in range(len(input['profiles']))]"},
+    "output": {"$starlark": "output['scores']"}
+  },
+  {
+    "type": "vector.completion",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert evaluator of OVERALL VISUAL APPEAL of dating profiles. Consider the complete package: photo quality, grooming, style, variety, authenticity, and how well the bio complements the photos. Assess the holistic first impression — which profile would make a viewer most want to learn more about this person? A great profile has all elements working together in harmony. Compare the profiles and vote for the most visually appealing one overall."
+      },
+      {
+        "role": "user",
+        "content": {"$starlark": "[{'type': 'text', 'text': 'Compare these dating profiles based on OVERALL VISUAL APPEAL (complete package: photos, grooming, style, variety, authenticity, bio-photo congruence). Vote for the profile that makes the strongest overall first impression.\\n'}] + [item for i, p in enumerate(input['profiles']) for item in [{'type': 'text', 'text': '\\n--- Profile ' + str(i + 1) + ' ---\\nBio: ' + p['bio'] + ('\\nName: ' + p['name'] if 'name' in p and p['name'] != None else '') + ('\\nAge: ' + str(p['age']) if 'age' in p and p['age'] != None else '') + ('\\nOccupation: ' + p['occupation'] if 'occupation' in p and p['occupation'] != None else '') + ('\\nInterests: ' + ', '.join(p['interests']) if 'interests' in p and p['interests'] != None else '') + '\\nPhotos:\\n'}] + [pic for pic in p['profile_pictures']]]"}
+      }
+    ],
+    "responses": {"$starlark": "['Profile ' + str(i + 1) for i in range(len(input['profiles']))]"},
+    "output": {"$starlark": "output['scores']"}
+  }
+]

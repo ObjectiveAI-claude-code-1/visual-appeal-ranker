@@ -1,1 +1,1 @@
-null
+{"$starlark": "[{'profiles': [p]} for p in input['profiles']]"}

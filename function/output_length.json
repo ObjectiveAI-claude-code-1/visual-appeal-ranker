@@ -1,1 +1,1 @@
-null
+{"$starlark": "len(input['profiles'])"}
